@@ -1,0 +1,105 @@
+#include <Wire.h>
+
+#include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+#define btn1 5
+#define btn2 6
+#define btn3 7
+#define btn4 8
+#define btn5 10
+#define btn6 11
+
+int x = 0; // Variável de controle 
+int n = 0; // Enviar sinal da contagem para o motor
+bool y = 1;
+bool z = 1;
+bool p = 1;
+int sensor = 12;
+int SENSOR;
+
+
+void setup()
+{
+  Serial.begin(9600);
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(4, 0);
+  lcd.print("Amassador");
+  lcd.setCursor(3, 1);
+  lcd.print("de Latinhas");
+  pinMode(btn1, INPUT_PULLUP);
+  pinMode(btn2, INPUT_PULLUP);
+  pinMode(btn3, INPUT_PULLUP);
+  pinMode(btn4, INPUT_PULLUP);
+  pinMode(btn5, INPUT_PULLUP);
+  pinMode(btn6, INPUT_PULLUP);
+  pinMode(9, OUTPUT);
+  pinMode(sensor, INPUT);
+  digitalWrite(9, LOW);
+}
+
+void loop()
+ 
+{ 
+ // SENSOR = digitalRead(sensor);
+  
+  if(digitalRead(btn5)){
+    
+    lcd.init();
+    lcd.print("Contagem de Latas");}
+      
+    if(y = 1 && digitalRead(btn1)){
+    	delay(500);
+    	x++; 
+    	Serial.println(x);
+    	lcd.setCursor(0, 1);
+    	lcd.print(x);
+   
+  }
+ 
+
+  if(z = 1 && digitalRead(btn2)){
+    	delay(500);
+    	x--;
+    	Serial.println(x);
+    	lcd.setCursor(0, 1);
+    	lcd.print(x); 
+   }
+  
+ // if(SENSOR = 1)){
+    	//delay(500);
+    	//x--;
+    	//Serial.println(x);
+    	//lcd.setCursor(0, 1);
+    	//lcd.print(x); 
+  // }
+  
+  
+  if(digitalRead(btn3)){
+  		x = 0;
+    	Serial.println(x);
+    	lcd.setCursor(0, 1);
+    	lcd.print("Reiniciado");
+    	delay(50);
+    	lcd.init();
+    	lcd.print("Contagem de Lata");
+  }
+  
+  if(x > 0 && digitalRead(btn4)){
+        digitalWrite(9, HIGH);
+        }
+  
+  
+  else if(x == 0){digitalWrite(9, LOW);} 
+  
+  //if(digitalRead(btn6){break;}
+  
+  //if(digitalRead(btn6)){
+    
+    //lcd.init();
+    //lcd.print("Contagem de Latas");}
+  
+      
+}
